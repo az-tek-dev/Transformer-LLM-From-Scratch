@@ -1,0 +1,24 @@
+[package]
+name = "transformer-llm"
+version = "0.1.0"
+edition = "2021"
+description = "A decoder-only Transformer language model implemented from scratch in Rust"
+license = "MIT"
+readme = "README.md"
+keywords = ["transformer", "llm", "attention", "nlp", "from-scratch"]
+categories = ["science", "algorithms"]
+
+[dependencies]
+# Standard library only. No external crates.
+
+[[bin]]
+name = "transformer-llm"
+path = "src/main.rs"
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3
+
+[profile.dev]
+opt-level = 1
